@@ -7,6 +7,6 @@
     "User-Agent": "python-requests/2.34.2"
   },
   "method": "GET",
-  "origin": "101.71.39.7",
+  "origin": "101.71.39.71",
   "url": "https://httpbin.org/get"
 }

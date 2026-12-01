@@ -17,7 +17,7 @@
 ``` git clone https://github.com/LQ-GIF/AI-Learning.git ```
 
 ### 进入项目目录
-``` cd E:/AI-Learning/projects/week5/building_case_tool ```
+``` cd projects/week5/building_case_tool ```
 
 ### 运行程序
 ``` python main.py --xxx xxx ``` (命令行工具在运行时必须带有相应的搜索参数，可以单参数运行，也可多参数运行)
