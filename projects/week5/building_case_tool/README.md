@@ -14,32 +14,52 @@
 
 ## 安装与运行
 ### 1. 克隆仓库
-``` git clone https://github.com/LQ-GIF/AI-Learning.git ```
+``` 
+git clone https://github.com/LQ-GIF/ai-learning.git 
+```
 
 ### 进入项目目录
-``` cd projects/week5/building_case_tool ```
+``` 
+
+cd ai-learning/projects/week5/building_case_tool
+```
 
 ### 运行程序
-``` python main.py --xxx xxx ``` (命令行工具在运行时必须带有相应的搜索参数，可以单参数运行，也可多参数运行)
+``` 
+python main.py --xxx xxx
+``` 
+(命令行工具在运行时必须带有相应的搜索参数，可以单参数运行，也可多参数运行)
 
 ## 使用方法
 ### 查看帮助
-``` python main.py --help ```
+``` 
+python main.py --help
+```
 
 ### 按关键词搜索案例名
-``` python main.py --keyword 关键词 ```
+```
+python main.py --keyword 关键词 
+```
 
 ### 按城市筛选
-``` python main.py --city 城市 ```
+```
+python main.py --city 城市
+```
 
 ### 按类型筛选
-``` python main.py --type 类型 ```
+``` 
+python main.py --type 类型
+```
 
 ### 按输入的最小面积进行筛选
-``` python main.py --min-area 最小面积 ```
+```
+python main.py --min-area 最小面积
+```
 
 ### 多参数组合筛选 + 导出
-``` python main.py --city 城市 --type 类型 --export result.csv ```
+```
+python main.py --city 城市 --type 类型 --export result.csv
+```
 **--export 后的文件名可随意修改，但必须是 CSV 格式文件**
 
 ## 项目结构
