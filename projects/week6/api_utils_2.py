@@ -10,6 +10,8 @@ logger = logging.getLogger(__name__)
 logger.setLevel(logging.INFO)
 
 def logs_handler():
+    if logger.handlers:
+        return
     handler = logging.FileHandler(LOG_API / "api_test.log", encoding="utf-8")
     handler.setFormatter(logging.Formatter(
         "%(asctime)s | %(name)s | %(levelname)-7s | %(message)s",
@@ -22,9 +24,10 @@ def fetch_json(url, timeout=10):
     try:
         response = requests.get(url, timeout=timeout)
         response.raise_for_status()
+        data = response.json()
         elapsed = time.perf_counter() - start
         logger.info("%s 请求成功 | 状态码 %s | 耗时 %.0fms", url, response.status_code, elapsed * 1000)
-        return response.json()
+        return data
     except requests.exceptions.HTTPError:
         print(f"{url} 异常, 状态码为: {response.status_code}")
         elapsed = time.perf_counter() - start
@@ -48,16 +51,10 @@ def fetch_json(url, timeout=10):
     except Exception as e:
         print(f"{url} 出现未知错误, 错误信息: {e}")
         elapsed = time.perf_counter() - start
-        logger.error("%s 出现未知错误 | 耗时 %.0fms", url, elapsed * 1000)
+        logger.error("%s 出现未知错误 | 耗时 %.0fms | %s", url, elapsed * 1000, e, exc_info=True)
         return None
 
-'''
-if __name__ == "__main__":
-    url = "https://httpbin.org/get"
-    logs_handler()
-    a = fetch_json(url)
-    print(a)
-    '''
+
 
 def main():
     URL1 = "https://httpbin.org/get"
