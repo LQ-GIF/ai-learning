@@ -63,19 +63,22 @@ python main.py --city 城市 --type 类型 --export result.csv
 **--export 后的文件名可随意修改，但必须是 CSV 格式文件**
 
 ## 演示视频
-- 功能演示（约 2 分 20 秒，覆盖 CSV 导入 / 搜索 / 筛选 / 导出 / API 调用）： `demo/demo-2min.mp4`
-- 新环境复现全过程（10 分钟）：`demo/demo-10min.mp4`
+以下视频为项目 1 整体演示，存放于**仓库根目录**的 `demo/`：
 
-视频体积较大，已在 `.gitignore` 中排除，本地保留。
+- **功能演示**（约 2 分 20 秒）：CSV 导入 → 关键词搜索 → 城市/类型/面积筛选 → 导出 result.csv（本工具），末尾含 week6 的六 URL API 调用｜`demo/demo-2min.mp4`
+- **新环境复现**（10 分钟）：从 `python -m venv` 开始按 README 装依赖并跑通三个示例｜`demo/repro-newenv-10min.mp4`
+
+视频体积较大（41MB / 322MB），`demo/` 已在 `.gitignore` 中排除，仅本地保留。
+
 
 ## 项目结构
 ```
-building_case_tool/
-├── __init__.py          
+building_case_tool/        
 ├── data_loader.py     # 数据读写模块(CSV 导入/导出)
 ├── models.py          # 筛选逻辑模块
 ├── main.py            # 命令行入口
 ├── cases.csv          # 案例数据
+├── test_case_tool.py  # 测试程序
 └── README.md          # 本项目使用说明文档
 ```
 

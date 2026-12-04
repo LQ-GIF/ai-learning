@@ -2,7 +2,7 @@
 
 import csv
 from datetime import datetime
-from typing import TypedDict, Any
+from typing import TypedDict
 
 class Case(TypedDict):
     """一条建筑案例的形状"""

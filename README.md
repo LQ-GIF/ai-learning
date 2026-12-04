@@ -91,6 +91,12 @@ test_network_errors.py::test_url_httperror_1 PASSED                             
 ### 示例 3 (building_case_tool)：建筑案例搜索工具
 - 该项目的详细使用方法在 `E:\AI-Learning\projects\week5\building_case_tool\README.md` 路径下的 REDME.md 文档中已写明，若有需要可以按路径打开文档查看具体使用方法，这里不再重复说明
 
+## 演示视频
+项目 1 的完整演示（CSV 导入 → 搜索 → 筛选 → 导出 → API 调用）与新环境复现过程，见
+[building_case_tool/README.md](projects/week5/building_case_tool/README.md#演示视频)。
+
+视频体积较大，`demo/` 已加入 .gitignore，未纳入版本库。
+
 ## 目录结构
 AI-Learning/
 ├── notes/                          # 学习笔记
