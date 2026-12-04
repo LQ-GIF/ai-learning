@@ -3,8 +3,8 @@ import logging
 from pathlib import Path
 import time
 
-LOG_API = Path(__file__).parent / "logs"
-LOG_API.mkdir(parents=True, exist_ok=True)
+LOG_DIR = Path(__file__).parent / "logs"
+LOG_DIR.mkdir(parents=True, exist_ok=True)
 
 logger = logging.getLogger(__name__)
 logger.setLevel(logging.INFO)
@@ -12,7 +12,7 @@ logger.setLevel(logging.INFO)
 def logs_handler():
     if logger.handlers:
         return
-    handler = logging.FileHandler(LOG_API / "api_test.log", encoding="utf-8")
+    handler = logging.FileHandler(LOG_DIR / "api_test.log", encoding="utf-8")
     handler.setFormatter(logging.Formatter(
         "%(asctime)s | %(name)s | %(levelname)-7s | %(message)s",
         datefmt="%Y-%m-%d %H:%M:%S"
