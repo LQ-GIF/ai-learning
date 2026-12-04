@@ -89,7 +89,7 @@ test_network_errors.py::test_url_httperror_1 PASSED                             
 **运行该程序时，必须将运行地址定位到该程序所在的文件夹内。否则，该程序会运行失败**
 
 ### 示例 3 (building_case_tool)：建筑案例搜索工具
-- 该项目的详细使用方法在 `E:\AI-Learning\projects\week5\building_case_tool\README.md` 路径下的 README.md 文档中已写明，若有需要可以按路径打开文档查看具体使用方法，这里不再重复说明
+- 该项目的详细使用方法在 `projects\week5\building_case_tool\README.md` 路径下的 README.md 文档中已写明，若有需要可以按路径打开文档查看具体使用方法，这里不再重复说明
 
 ## 演示视频
 项目 1 的完整演示（CSV 导入 → 搜索 → 筛选 → 导出 → API 调用）与新环境复现过程，见
