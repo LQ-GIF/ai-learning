@@ -4,7 +4,7 @@ import argparse
 from models import search_cases
 from data_loader import export_result
 
-def create_parser():
+def create_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="建筑案例搜索工具 v1.0")
     parser.add_argument("--keyword", help="按关键词搜索案例名")
     parser.add_argument("--city", help="按城市筛选, 如: 杭州")
@@ -13,7 +13,7 @@ def create_parser():
     parser.add_argument("--export", help="导出结果到指定CSV文件, 如: --export result.csv")
     return parser
 
-def main():
+def main() -> None:
     parser = create_parser()
     args = parser.parse_args()
 

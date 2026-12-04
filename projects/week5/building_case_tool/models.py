@@ -1,7 +1,12 @@
 """业务层：筛选逻辑"""
-from data_loader import load_case
+from data_loader import load_case, Case
 
-def search_cases(keyword=None, city=None, case_type=None, min_area=None):
+def search_cases(
+        keyword: str | None = None,
+        city: str | None = None,
+        case_type: str | None = None,
+        min_area: int | None = None
+        ) -> list[Case]:
     cases = load_case()
     results = cases
 

@@ -1,12 +1,10 @@
 import pytest
 from pathlib import Path
-import sys
-sys.path.insert(0, str(Path(__file__).parent))
 import models 
-from data_loader import load_case, export_result
+from data_loader import load_case, export_result, Case
 import csv
 
-FAKE_CASES = [
+FAKE_CASES: list[Case] = [
     {"案例名": "甲馆",   "城市": "杭州",     "类型": "文化", "面积": 800},
     {"案例名": "乙楼",   "城市": "杭州",     "类型": "教育", "面积": 600},
     {"案例名": "丙院",   "城市": "上海",     "类型": "文化", "面积": 1200},
@@ -31,7 +29,7 @@ def test_single_condition_filter(monkeypatch):
     # Assert 2  每一条的城市都是 "杭州"
     for hz_line in hz_data:
         assert hz_line["城市"] == "杭州"
-    # Assert 3  数量等于 CSV 里杭州的真实条数
+    # Assert 3  数量等于假数据里杭州的条数（手写常量，不依赖实现）
     assert len(hz_data) == 2
     # Assert 4  案例名及其位置是否正确
     assert hz_data[0]["案例名"] == "甲馆"
@@ -44,7 +42,7 @@ def test_multi_criteria_filter(monkeypatch):
     # Assert 1  每一条同时满足城市=="杭州"和类型=="教育"
     for filter_line in filter_data:
         assert filter_line["城市"] == "杭州" and filter_line["类型"] == "教育"
-    # Assert 2  数量等于 CSV 里符合条件的真实条数
+    # Assert 2  数量等于假数据里杭州的条数（手写常量，不依赖实现）
     assert len(filter_data) == 1
     # Assert 3  案例名及其位置是否正确
     assert filter_data[0]["案例名"] == "乙楼"

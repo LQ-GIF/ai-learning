@@ -63,8 +63,7 @@ python main.py --city 城市 --type 类型 --export result.csv
 **--export 后的文件名可随意修改，但必须是 CSV 格式文件**
 
 ## 演示视频
-- 功能演示（约 2 分 20 秒，覆盖 CSV 导入 / 搜索 / 筛选 / 导出 / API 调用）：
-  `demo/demo-2min.mp4`
+- 功能演示（约 2 分 20 秒，覆盖 CSV 导入 / 搜索 / 筛选 / 导出 / API 调用）： `demo/demo-2min.mp4`
 - 新环境复现全过程（10 分钟）：`demo/demo-10min.mp4`
 
 视频体积较大，已在 `.gitignore` 中排除，本地保留。
