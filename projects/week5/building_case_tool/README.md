@@ -9,8 +9,8 @@
 - 📤 导出筛选结果到新建的 CSV 文件
 
 ## 环境要求
-- Python 3.6 及以上（开发环境为3.13）
-- 不需要额外安装第三方库（只用 python 自带的 datatime/csv/argpars）
+- Python 3.10 及以上（开发环境为 3.13，代码使用 `str | None` 类型标注语法）
+- 不需要额外安装第三方库（只用 python 自带的 datetime/csv/argparse）
 
 ## 安装与运行
 ### 1. 克隆仓库

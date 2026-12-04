@@ -31,7 +31,7 @@ def main() -> None:
     print(f"\n找到 {len(results)} 个案例: ")
     print("-" * 60)
     for i, c in enumerate(results, 1):
-        print(f"{[i]} {c['案例名']} | {c['城市']} | {c['类型']} | {c['面积']}㎡")
+        print(f"{i} {c['案例名']} | {c['城市']} | {c['类型']} | {c['面积']}㎡")
     print("-" * 60)
 
     if args.export:

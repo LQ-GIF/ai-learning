@@ -1,6 +1,6 @@
 import pytest
 from pathlib import Path
-import models 
+import models
 from data_loader import load_case, export_result, Case
 import csv
 
@@ -42,7 +42,7 @@ def test_multi_criteria_filter(monkeypatch):
     # Assert 1  每一条同时满足城市=="杭州"和类型=="教育"
     for filter_line in filter_data:
         assert filter_line["城市"] == "杭州" and filter_line["类型"] == "教育"
-    # Assert 2  数量等于假数据里杭州的条数（手写常量，不依赖实现）
+    # Assert 2  数量等于假数据里杭州且教育的条数（手写常量，不依赖实现）
     assert len(filter_data) == 1
     # Assert 3  案例名及其位置是否正确
     assert filter_data[0]["案例名"] == "乙楼"
