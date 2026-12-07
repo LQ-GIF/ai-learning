@@ -11,7 +11,6 @@
 - `def health()`：一个定义该 "窗口" 功能的 Python 函数，该函数下的代码块主要写负责实现该 "窗口" 对应功能的逻辑代码，并 return 结果到对应的 URL 地址
 - 如何查看结果：通过 `python -m uvicorn main:app --reload` 命令去运行 `main.py` 的代码，在终端的输出中找到本机的 URL 地址，在该地址后加 `/health` 窗口名后缀，将加后缀的 URL 地址复制到浏览器中，就可以查看返回到浏览器的结果。
     该命令中：
-    - uvicorn：访问 "health 窗口" 的访问通道
     - main：搭载程序代码的文件名
     - app：该程序中的 FastAPI 实例
 
