@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+from case_model import CaseCreate
 
 app = FastAPI()
 
@@ -13,3 +14,7 @@ def about() -> dict[str, str | int]:
 @app.get("/say-hi")
 def say_hi() -> str:
     return "Hello, AI World"
+
+@app.post("/cases")
+def create_case(case: CaseCreate) -> dict[str, object]:
+    return {"ok": True, "received": case.model_dump()}
