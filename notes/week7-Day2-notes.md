@@ -19,6 +19,8 @@
 | BaseModel 依赖 | 否 | 是 |
 | 约束方式 | 数据从 URL 路径和查询参数来；返回类型标注只给编辑器和读代码的人看，FastAPI 运行时不检查返回值（返回类型不符也不会报错）。要校验返回值得上 `response_model`，Day4 学 | 数据从请求体来，由 BaseModel 检查清单 + Field 的详细规则在函数执行前校验；不合格时 FastAPI 返回 422 和具体报错信息 |
 
+更正 GET 的约束方式（Day4 实测）：返回类型标注会被 FastAPI 当作隐式 response_model 参与运行时校验，不符就 500。显式写 `response_model=` 优先级更高。
+
 ## 今天写的代码
 - projects/week7/main.py（cases）：在 app 这个实例上搭建了一个名为 cases，功能为 POST 的窗口
 - projects/week7/case_model.py：为 cases 这个窗口制定较为详细的检查清单

@@ -10,7 +10,7 @@ def health() -> dict[str, bool]:
     return {"ok": True}
 
 @app.post("/cases")
-def creat_case(case:CaseCreate) -> dict[str, object]:
+def create_case(case: CaseCreate) -> dict[str, object]:
     record = case.model_dump()
     record["id"] = len(CASES) + 1
     CASES.append(record)
@@ -20,7 +20,7 @@ def creat_case(case:CaseCreate) -> dict[str, object]:
 def list_cases(
     city: str | None = None,
     case_type: str | None = None,
-    min_area: int | None = None
+    min_area: int | None = None,
 ) -> list[dict[str, object]]:
     result: list[dict[str, object]] = []
     for case in CASES:
