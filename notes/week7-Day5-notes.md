@@ -22,7 +22,7 @@
 - `projects/week7/test_api_query.py`：为改造后的 `response_model.py` 文件写 pytest 测试，用来测试工具中的功能能否正常运行
 
 ## 遇到的问题
-- 详情：用 load_rows 函数将解析出的 CSV 表格中的数据直接放到 FastAPI 的 GET 窗口中使用，结果浏览器返回 500 状态码，并且终端出现报错信息 `Internal Server Error`
+- 详情：用 load_rows 函数将解析出的 CSV 表格中的数据直接放到 FastAPI 的 GET 窗口中使用，结果浏览器返回 500 状态码和 `Internal Server Error`，并且终端出现详细报错信息
 - 原因：用 load_rows 函数解析出的 CSV 表格数据的键是 "案例名"，"城市"这类的中文键名，且没有 id，而 GET 窗口中 CaseOut 检查清单中要求的键为 "location", "area" 这类的英文键名，同时还要有对应的 id，两边数据的类型和格式对不上，故系统出现以下报错
 ```
 fastapi.exceptions.ResponseValidationError: 32 validation errors:

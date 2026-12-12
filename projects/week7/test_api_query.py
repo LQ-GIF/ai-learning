@@ -47,3 +47,20 @@ def test_id_stable_across_filters():
     filtered = client.get("/cases", params={"city": "杭州"}).json()
     for c in filtered:
         assert c["id"] == all_cases[c["name"]]
+
+def test_create_returns_201_and_appears_in_list():
+    r = client.post("/cases", json={"name": "测试案例", "location": "杭州", "case_type": "商业", "area": 100})
+    assert r.status_code == 201
+    ids = [c['id'] for c in client.get("/cases").json()]
+    assert r.json()['id'] in ids
+
+def test_delete_then_create_no_duplicate_id():
+    client.delete("/cases/3")
+    r = client.post("/cases", json={"name": "新案例", "location": "杭州","case_type": "商业"})
+    ids = [c['id'] for c in client.get("/cases").json()]
+    assert len(ids) == len(set(ids))
+
+def test_export_is_csv():
+    r = client.get("/cases/export")
+    assert r.status_code == 200
+    assert r.text.startswith("\ufeff")
