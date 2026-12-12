@@ -1,4 +1,4 @@
-# 建筑案例 API v1.0
+# 建筑案例 API v2.0
 - 启动方式：`uvicorn response_model:app --reload` （注：运行该命令前需要将工作文件夹定位到 API 程序文件所在的文件夹）
 - 交互文档：http://127.0.0.1:8000/docs
 

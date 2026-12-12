@@ -16,15 +16,17 @@
 | 8 | GET /cases/999 | 999 | 404 + 中文提示 | 提示正确 | 通过 |
 | 9 | GET /cases/abc | abc（地址栏） | 422 int_parsing | 提示正确 | 通过 |
 | 10 | POST /cases | 完整四项 | 201 | 状态码正确 | 通过 |
-| 11 | POST /cases | 缺 location | 422 missing | 提示正确 | 通过 |
-| 12 | POST /cases | name=楼 | 422 string_too_short | 提示正确 | 通过 |
-| 13 | PUT /cases/5 | 改名字和面积 | 200，内容变了 | 状态码与内容符合预期 | 通过 |
-| 14 | PUT /cases/999 | 999 | 404 | 提示正确 | 通过 |
-| 15 | PUT /cases/5 | area=-1 | 422 greater_than | 提示正确 | 通过 |
-| 16 | DELETE /cases/3 | 3 | 204，无响应体 | 状态码正确且无响应体 | 通过 |
-| 17 | DELETE /cases/3 | 3 再来一次 | 404 | 提示正确 | 通过 |
-| 18 | GET /cases/export | 无参 | 200，text/csv，能下载 | 文件正常下载且内部数据正确 | 通过 |
-| 19 | GET /cases/export | city=杭州 | 200，4 条 | 文件正常下载，在 POST 测试中上传一条符合要求的杭州案例，故出现 5 条，判定功能正常 | 通过 |
+| 11 | POST /cases | 不填 area | 201，area 为 null | 状态码及返回内容正确 | 通过 |
+| 12 | POST /cases | 缺 location | 422 missing | 提示正确 | 通过 |
+| 13 | POST /cases | area=-1 | 422 greater_than | 提示正确 | 通过 |
+| 14 | POST /cases | name=楼 | 422 string_too_short | 提示正确 | 通过 |
+| 15 | PUT /cases/5 | 改名字和面积 | 200，内容变了 | 状态码与内容符合预期 | 通过 |
+| 16 | PUT /cases/999 | 999 | 404 | 提示正确 | 通过 |
+| 17 | PUT /cases/5 | area=-1 | 422 greater_than | 提示正确 | 通过 |
+| 18 | DELETE /cases/3 | 3 | 204，无响应体 | 状态码正确且无响应体 | 通过 |
+| 19 | DELETE /cases/3 | 3 再来一次 | 404 | 提示正确 | 通过 |
+| 20 | GET /cases/export | 无参 | 200，text/csv，能下载 | 文件正常下载且内部数据正确 | 通过 |
+| 21 | GET /cases/export | city=杭州 | 200，4 条 | 文件正常下载，在 POST 测试中上传一条符合要求的杭州案例，故出现 5 条，判定功能正常 | 通过 |
 
 
 ## 结论

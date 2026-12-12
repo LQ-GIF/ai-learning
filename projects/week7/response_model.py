@@ -28,21 +28,24 @@ def load_rows() -> list[dict[str, str]]:
     with open(CSV_PATH, "r", encoding="utf-8-sig", newline="") as f:
         return list(csv.DictReader(f))
 
+
 def to_out(row: dict[str, str], idx: int) -> CaseOut:
     return CaseOut(
         id=idx,
         name=row["案例名"],
         location=row["城市"],
         case_type=row["类型"],
-        area=int(row["面积"]),
+        area=int(row["面积"]) if row['面积'].strip() else None,
     )
+
 
 def next_id() -> int:
     return max((c.id for c in CASES), default=0) + 1
 
+
 def filter_cases(
         keyword: str | None,
-        city:str | None,
+        city: str | None,
         case_type: str | None,
         min_area: int | None
 ) -> list[CaseOut]:
@@ -66,17 +69,17 @@ app = FastAPI(
 CASES: list[CaseOut] = [to_out(r, i) for i, r in enumerate(load_rows(), 1)]
 
 @app.post(
-    "/cases", status_code=status.HTTP_201_CREATED, response_model=CaseOut, tags=["创建案例"],
+    "/cases", status_code=status.HTTP_201_CREATED, response_model=CaseOut, tags=["案例管理"],
     summary="创建符合要求的新案例",
     response_description="添加了新建案例的案例列表",
-    ) 
+    )
 def create_case(case: CaseCreate) -> CaseOut:
     new_case = CaseOut(id=next_id(), **case.model_dump())
     CASES.append(new_case)
     return new_case
 
 @app.get(
-    "/cases", response_model=list[CaseOut], tags=["查询案例"],
+    "/cases", response_model=list[CaseOut], tags=["案例管理"],
     summary="按条件筛选案例",
     response_description="符合条件的案例列表",
     )
@@ -88,7 +91,7 @@ def list_cases(
 ) -> list[CaseOut]:
     return filter_cases(keyword, city, case_type, min_area)
 
-@app.get("/cases/export", tags=["导出案例"],
+@app.get("/cases/export", tags=["案例管理"],
     summary="按条件筛选并导出案例",
     response_description="记录符合条件案例的 CSV 文件",
     )
@@ -110,29 +113,28 @@ def export_cases(
         headers={"Content-Disposition": 'attachment; filename="cases.csv"'},
     )
 
-@app.get("/cases/{case_id}", response_model=CaseOut, tags=["按 ID 查询案例"],
+@app.get("/cases/{case_id}", response_model=CaseOut, tags=["案例管理"],
     summary="通过 ID 定位对应的单个案例数据",
     response_description="ID 对应的案例信息",
     )
 def get_case(case_id: int) -> CaseOut:
-    rows = list(CASES)
-    for c in rows:
+    for c in CASES:
         if c.id == case_id:
             return c
     raise CaseNotFoundError(case_id)
 
-@app.put("/cases/{case_id}", response_model=CaseOut, tags=["修改案例信息"],
+@app.put("/cases/{case_id}", response_model=CaseOut, tags=["案例管理"],
     summary="通过 ID 定位并修改对应的案例信息",
     response_description="修改后的案例信息",
     )
-def update_case(case_id: int, case:CaseCreate) -> CaseOut:
+def update_case(case_id: int, case: CaseCreate) -> CaseOut:
     for i, c in enumerate(CASES):
         if c.id == case_id:
             CASES[i] = CaseOut(id=case_id, **case.model_dump())
             return CASES[i]
     raise CaseNotFoundError(case_id)
 
-@app.delete("/cases/{case_id}", status_code=status.HTTP_204_NO_CONTENT, tags=["删除案例"],
+@app.delete("/cases/{case_id}", status_code=status.HTTP_204_NO_CONTENT, tags=["案例管理"],
     summary="通过 ID 定位并删除对应的案例信息",
     response_description="无返回内容",
     )
