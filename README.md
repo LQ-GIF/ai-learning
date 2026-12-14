@@ -1,6 +1,6 @@
 # AI 应用工程师学习仓库
 
-> W1–W6 练习项目合集：Python 基础 → API 调用 → pytest 测试 → 命令行工具。
+> W1–W7 练习项目合集：Python 基础 → API 调用 → pytest 测试 → 命令行工具 → API 工具。
 
 ## 这是什么
 
@@ -14,6 +14,7 @@
 | W4 | 类型与测试 | mypy 类型标注、pytest 测试、Git |
 | W5 | 数据与项目设计 | 建筑案例工具 |
 | W6 | 项目验收 | 独立重写、异常测试、完整性检查 |
+| W7 | FastAPI 与 Pydantic | 案例 CRUD API（六接口 + 导出 + 自动文档） |
 
 ## 环境要求
 
@@ -112,6 +113,11 @@ AI-Learning/
 │   │   ├── day1_compare.md         # 重写版与 W3 原版对比文档
 │   │   ├── api_utils_2.py          # 网络失败测试（测试对象）
 │   │   └── test_network_errors.py  # 网络失败测试（测试程序）
+│   ├── week7/                      # W7 FastAPI 服务
+│   │   ├── response_model.py       # 服务主文件（六接口 + 导出）
+│   │   ├── case_model.py           # 请求模型与校验规则
+│   │   ├── test_api_query.py       # 12 条接口测试
+│   │   └── README.md               # 启动与测试说明
 │   └── week_strengthen/            # 巩固测验
 ├── screenshots/                    # 每日练习作业截图
 ├── .gitignore                      # 忽略上传清单
