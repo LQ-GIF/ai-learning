@@ -4,7 +4,7 @@
 ## 本周学习内容
 | 天 | 主题 | 关键收获 |
 |---|---|---|
-| Day1 | FastAPI | 创建一个 FastAPI 实例，并在该实例的基础上搭建接口，了解脚步与服务的区别 |
+| Day1 | FastAPI | 创建一个 FastAPI 实例，并在该实例的基础上搭建接口，了解脚本与服务的区别 |
 | Day2 | Pydantic | 在 Day1 创建的 FastAPI 上搭建一个 POST 接口，并用 BaseModel 检查清单来拦截不合格的数据 |
 | Day3 | 路径参数与查询参数 | 了解了路径参数与查询参数的各项区别 |
 | Day4 | 响应模型 + 状态码 + HTTPException | 写了第二个 BaseModel 检查清单用来过滤输出的结果，了解了 API 服务处理程序异常的方式 |

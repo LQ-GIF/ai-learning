@@ -27,16 +27,19 @@ Python 3.13 + 已安装 requirements.txt 里的依赖（fastapi / uvicorn / pyte
 ## 项目结构
 ```
 week5/
-└── cases.csv            # 初始数据来源
+└── building_case_tool
+    └── cases.csv            # 初始数据来源
 week7/
-├── response_model.py    # 项目主程序
-├── case_model.py        # BaseModel 检查清单（用于检测新建数据是否符合要求）
-├── test_api_query.py    # 测试文件
-└── README.md            # 本项目使用说明文档
+├── API.md                   # API 接口文档
+├── response_model.py        # 项目主程序
+├── case_model.py            # BaseModel 检查清单（用于检测新建数据是否符合要求）
+├── test_api_query.py        # 测试文件
+├── week7-Day6-测试记录.md    # 程序测试记录
+└── README.md                # 本项目使用说明文档
 ```
 
 ## 已知限制
-- 本项目采用数据源方式存储上传数据，上传数据仅在当前使用轮次有效，目前无法做到长期有效的存储数据，在 W8 阶段将会上线 SQLite 数据库，可以有效解决该问题
+- 本项目采用数据源方式存储上传数据，上传数据仅在当前使用轮次有效，新增 / 修改只发生在内存里，`cases.csv` 文件本身不会被改动，目前无法做到长期有效的存储数据，在 W8 阶段将会上线 SQLite 数据库，可以有效解决该问题
 - 没有用户登陆和权限管理系统（切勿将重要信息上传，避免造成损失）
 
 ## 许可证
