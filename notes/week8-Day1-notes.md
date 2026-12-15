@@ -9,7 +9,7 @@
     - REAL：浮点数
     - TEXT：文本（日期时间也存这里，如 '2026-12-15 19:30:00'）
     - BLOB：二进制（图片、文件字节）
-    
+
     **SQLite 不检查类型名，`BOOL` / `DATE` 能写但不代表它是类型，实际存进去还是 text 或 integer**
 
 - 自增主键：在 `id INTEGER PRIMARY KEY AUTOINCREMENT` 这行命令中，`PRIMARY KEY` 表示该列中的值是唯一的，这些值可用于提取他们对应行的信息，这就是主键；`AUTOINCREMENT` 则表示每插入一行，该值会自动填充并递增，这就是自增；并且创建好的数据被整行删除后，其主键不会被复用，这就是主键的唯一性
@@ -49,9 +49,14 @@
     ```
 
 ## 遇到的问题
-- 详情：在运行 init_db.py 程序时，终端报错说数据库被锁定
-- 原因：在运行前，用 DB Browser 打开了 cases.db 表格，没有关，导致该表格一直被 DB Browser 占用，Python 程序调用不了，所以报错
-- 解决方法：关掉 DB Browser，释放 cases.db 表格
+- 问题 1：
+    - 详情：在运行 init_db.py 程序时，终端报错说数据库被锁定
+    - 原因：在运行前，用 DB Browser 打开了 cases.db 表格，没有关，导致该表格一直被 DB Browser 占用，Python 程序调用不了，所以报错
+    - 解决方法：关掉 DB Browser，释放 cases.db 表格
+- 问题 2：
+    - 详情：在运行 id_test.py 程序时，终端报错说表中没有名为 case_type 的列
+    - 原因：在 schema.sql 文件中的建表命令中，case_type 的列名拼写错误，写为了 caes_type，故新建的表没有 case_type 的列
+    - 解决方法：删表重建
 
 ## 没搞懂的地方
 - schema.sql 文件中写的创建表格的命令目前只做到了了解和稍微看懂的程序，想要自己熟练的写出来还是有点难度
