@@ -57,6 +57,10 @@
     - 详情：在运行 id_test.py 程序时，终端报错说表中没有名为 case_type 的列
     - 原因：在 schema.sql 文件中的建表命令中，case_type 的列名拼写错误，写为了 caes_type，故新建的表没有 case_type 的列
     - 解决方法：删表重建
+- 问题 3：
+    - 详情：把 `cases` 表里的数据全部删掉，重新插入三条，id 却是 5、6、7，而不是 1、2、3
+    - 原因：SQLite 里除了我自己建的表，还有一张系统表 `sqlite_sequence`，专门记 “号发到第几了”。`DELETE FROM cases` 只删数据，不动这张表，所以下一个号接着往下发
+    - 解决方法：`DELETE FROM cases` 之后再执行 `DELETE FROM sqlite_sequence WHERE name = 'cases'`，号才归零；把这一行补进 `id_test.py` 后，脚本连跑三遍结果都一致
 
 ## 没搞懂的地方
 - schema.sql 文件中写的创建表格的命令目前只做到了了解和稍微看懂的程序，想要自己熟练的写出来还是有点难度
