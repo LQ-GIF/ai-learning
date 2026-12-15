@@ -2,6 +2,7 @@ import sqlite3
 
 conn = sqlite3.connect("cases.db")
 conn.execute("DELETE FROM cases")
+conn.execute("DELETE FROM sqlite_sequence WHERE name = 'cases'")
 
 for n in ["甲", "乙", "丙"]:
     conn.execute(

@@ -4,12 +4,14 @@
 ## 今日学习内容
 - SQLite 建表：SQLite 创建表的命令为 `CREATE TABLE`，其后跟着表的唯一的名称或标识，也就是表名；如果新建表时已存在同名表，SQL 通常会报错，因此，如果存在表格，要抑制错误并跳过创建表，可以使用`IF NOT EXISTS`
 - SQLite 常用数据类型：
-    - INTEGER：整数
-    - TEXT：文本字符串
-    - BOOL：布尔值，以整数值表示 只有0或1
-    - NULL：空值
-    - FLOAT：浮点数（小数）
-    - DATE, DATETIME：日期和时间戳
+    - NULL：没有值
+    - INTEGER：整数（布尔就用 0/1）
+    - REAL：浮点数
+    - TEXT：文本（日期时间也存这里，如 '2026-12-15 19:30:00'）
+    - BLOB：二进制（图片、文件字节）
+    
+    **SQLite 不检查类型名，`BOOL` / `DATE` 能写但不代表它是类型，实际存进去还是 text 或 integer**
+
 - 自增主键：在 `id INTEGER PRIMARY KEY AUTOINCREMENT` 这行命令中，`PRIMARY KEY` 表示该列中的值是唯一的，这些值可用于提取他们对应行的信息，这就是主键；`AUTOINCREMENT` 则表示每插入一行，该值会自动填充并递增，这就是自增；并且创建好的数据被整行删除后，其主键不会被复用，这就是主键的唯一性
 
 ## 知识点对比表
