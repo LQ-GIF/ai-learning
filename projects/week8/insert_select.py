@@ -29,45 +29,45 @@ def main() -> None:
 
         # ② SELECT *：全查
         print("\n【1】全部案例 (SELECT *)")
-        for r in conn.execute("SELECT * FROM cases"):
-            print(f"{r}")
+        for row in conn.execute("SELECT * FROM cases"):
+            print(row)
 
         # 查指定列
         print("\n【2】指定列数据")
-        for q in conn.execute("SELECT name, location, area FROM cases"):
-            print(f"{q}")
+        for row in conn.execute("SELECT name, location, area FROM cases"):
+            print(row)
 
         # ③ WHERE + LIKE：按名称模糊查
         keyword = "馆"
         print(f"\n【3】名字里带「{keyword}」的")
-        for i in conn.execute("SELECT name, area FROM cases WHERE name LIKE ?", (f"%{keyword}%",)):
-            print(f"{i}")
+        for row in conn.execute("SELECT name, area FROM cases WHERE name LIKE ?", (f"%{keyword}%",)):
+            print(row)
 
         # ④ ORDER BY：按面积排
         print("\n【4】按面积从小到大")
-        for a in conn.execute("SELECT name, area FROM cases ORDER BY area IS NULL, area"):
-            print(f"{a}")
+        for row in conn.execute("SELECT name, area FROM cases ORDER BY area IS NULL, area"):
+            print(row)
 
         print("\n【5】按面积从大到小")
-        for b in conn.execute("SELECT name, area FROM cases ORDER BY area DESC"):
-            print(f"{b}")
+        for row in conn.execute("SELECT name, area FROM cases ORDER BY area DESC"):
+            print(row)
 
         # 按面积筛选
         print("\n【6】按面积筛选")
-        for c in conn.execute("SELECT name, area FROM cases WHERE area > 500"):
-            print(f"{c}")
+        for row in conn.execute("SELECT name, area FROM cases WHERE area > 500"):
+            print(row)
 
         # 按城市杭州筛选
-        city = "杭州"
+        city_hz = "杭州"
         print("\n【7】按城市杭州筛选")
-        for d in conn.execute("SELECT name, location, area FROM cases WHERE location = ?", [f"{city}"]):
-            print(f"{d}")
+        for row in conn.execute("SELECT name, location, area FROM cases WHERE location = ?", [city_hz]):
+            print(row)
 
         # 按城市上海筛选
-        city2 = "上海"
+        city_sh = "上海"
         print("\n【8】按城市上海筛选")
-        for e in conn.execute("SELECT name, location, area FROM cases WHERE location = :cs", {"cs": f"{city2}"}):
-            print(f"{e}")
+        for row in conn.execute("SELECT name, location, area FROM cases WHERE location = :cs", {"cs": city_sh}):
+            print(row)
     finally:
         conn.close()
 

@@ -9,7 +9,7 @@
     | 插入 | INSERT | INSERT INTO cases (name, location, case_type, area) VALUES ('甲', '杭州', '商业', 150) |
     | 查询 | SELECT | SELECT name, area FROM cases (从 cases 表格中查询 name 和 area 这两列数据)，SELECT * FROM cases (查询 cases 表格中所有列的数据) |
     | 查询约束 | WHERE | SELECT ... FROM ... WHERE ... (WHERE 后面写约束条件的具体信息，例如：WHERE area > 500，就是查询面积大于 500 的案例) |
-    | 排序 | ORDER BY | SELECT ... FROM ... ORDER BY ... (ORDER BY 后面写排序依据，例如：ORDER BY area，就是按面积大小进行排序，排序依据后加 DESC，就是降序，什么都不加或者加 ASC 就是升序) |
+    | 排序 | ORDER BY | SELECT ... FROM ... ORDER BY ... (ORDER BY 后面写排序依据，例如：ORDER BY area，就是按面积大小进行排序，排序依据后加 DESC，就是降序，什么都不加或者加 ASC 就是升序) 升序时面积为空的会排最前，要固定排最后写成 ORDER BY area IS NULL, area |
 
 - 常用查询约束
 
@@ -20,17 +20,18 @@
     | NOT BETWEEN ... AND ... | 数值在指定的两个数值的范围外 (包含指定的数值) | area NOT BETWEEN 400 AND 800 (面积不在 400-800 之间，包含 400 和 800) |
     | IN (...) | 存在于列表中的数值或字符串 | area IN (400, 800) (面积为 400 和 800) |
     | NOT IN (...) | 不存在于列表中的数值或字符串 | area NOT IN (400, 800) (面积不为 400 和 800) |
-    | LIKE | 大小写不区分的精确字符串比较 | location LIKE 杭州 (所在地为杭州) |
-    | NOT LIKE | 大小写不区分的精确字符串不等式比较 | location NOT LIKE 杭州 (所在地不在杭州) |
+    | LIKE | `LIKE` 配 `%`、`_` 使用做模糊匹配；不加 `%` 时相当于整串相同的比较，但 `_` 仍算通配符，且对英文字母不区分大小写 | location LIKE '%杭州%' (所在地包含"杭州") |
+    | NOT LIKE | 与 LIKE 相反的排除匹配 | location NOT LIKE '%杭州%' (所在地不包含"杭州") |
     | % | 代表任意多个字符，与 LIKE 或 NOT LIKE 搭配组成模糊查询 | name LIKE %馆 (以馆结尾的案例名)，name LIKE 馆% (以馆开头的案例名)，name LIKE %馆% (包含"馆"字的案例名) |
 
 ## 知识点对比表
 
 | 对比 | 左边 | 右边 |
 |---|---|---|
-| 查询精确度 | 数值运算符：字符串精确匹配，区分大小写 | LIKE：字符串精确匹配，不区分大小写 |
+| 匹配方式 | = 等运算符：精确匹配，字符串区分大小写 | LIKE：模糊匹配（配 %），不区分大小写 |
 | 排序方式 | ASC：升序 | DESC：降序 |
 | 查询内容 | SELECT 列名：查询指定列名的数据 | SELECT *：查询所有列的数据 |
+| NULL 排序 | ASC：NULL 排最前 | DESC：NULL 排最后 |
 
 ## 今天写的代码
 - `projects/week8/insert_select.py`：重置了 cases 表格，插入了三条数据，并对插入的数据进行查询、筛选和排序
@@ -42,11 +43,12 @@
     - 解决方法：加一个逗号，使字符串变为元组
 - 问题 2：
     - 详情：在排序功能中，给定的约束条件为按面积降序排列，但出来的结果中为 None 的面积排在第一位
-    - 原因：原命令 `SELECT name, area FROM cases ORDER BY area IS NULL DESC, area DESC` 中，`area IS NULL DESC` 会识别面积是否为空值，否给 0，是给 1，然后再降序排列，这样面积为空值的就排到第一位了，后面再跟 `area DESC`,这条命令只负责对面积不为空值的数据进行降序排列，所以面积为空值的始终在第一位不动
+    - 原因：原命令 `SELECT name, area FROM cases ORDER BY area IS NULL DESC, area DESC` 中，`area IS NULL DESC` 会识别面积是否为空值，否给 0，是给 1，然后再降序排列，这样面积为空值的就排到第一位了，后面再跟 `area DESC`,这条命令只负责对面积不为空值的数据进行降序排列，所以面积为空值的始终在第一位
     - 解决方法：直接对数据进行降序排列，不设置任何额外的约束，如：`SELECT name, area FROM cases ORDER BY area DESC`，面积为空值的自然排到最后
 
 ## 没搞懂的地方
 既然 `area DESC` 只负责对面积不为空值的数据进行排列，那么如果面积为 None 的数据在表的中间位置，执行排序命令时，这条数据的位置为什么会排到最后，正常来说应该位置不变的，因为他没参与排序
 
 ## 今天的收获
-了解了关于 SQLite 的查询、筛选和插入的命令
+- 了解了关于 SQLite 的查询、筛选和插入的命令
+- NULL 不是 0 也不是空字符串。排序时被当成最小值排最前（升序），筛选时 `area > 500` 又会被悄悄排除 —— 同一个 NULL，两套机制
