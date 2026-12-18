@@ -17,6 +17,11 @@ def main() -> None:
 
         # ② 正式修改
         cur = conn.execute("UPDATE cases SET area = 200 WHERE id = ?", (1,))
+
+        # 补充拦截机制
+        if cur.rowcount != 1:
+            conn.rollback()
+            raise RuntimeError(f"预期改 1 行，实际改了 {cur.rowcount} 行，已回滚")
         print(f"\n【2】UPDATE 影响 {cur.rowcount} 行")
 
         print("【3】回查改完的结果")
@@ -24,18 +29,21 @@ def main() -> None:
             print(row)
 
         # ③ 造一条错误案例，再删掉它
-        wrong_data = conn.execute(
+        cur = conn.execute(
             "INSERT INTO cases (name, location, case_type, area) VALUES (?, ?, ?, ?)",
             ("测试错误案例", "杭州", "商业", -100),
         )
-        wrong_id = wrong_data.lastrowid
+        wrong_id = cur.lastrowid
         print(f"\n【4】插入一条错误案例 (面积 -100), id = {wrong_id}")
         
         print("【5】删之前先确认命中的就是它")
         print(conn.execute("SELECT id, name, area FROM cases WHERE id = ?", [wrong_id]).fetchall())
 
-        del_data = conn.execute("DELETE FROM cases WHERE id = ?", [wrong_id])
-        print(f"【6】DELETE 影响{del_data.rowcount} 行")
+        cur = conn.execute("DELETE FROM cases WHERE id = ?", [wrong_id])
+        if cur.rowcount != 1:
+            conn.rollback()
+            raise RuntimeError(f"预期删 1 行，实际删了 {cur.rowcount} 行，已回滚")
+        print(f"【6】DELETE 影响 {cur.rowcount} 行")
 
         conn.commit()
         print("\n【7】提交后的全表")
@@ -46,8 +54,6 @@ def main() -> None:
         raise
     finally:
         conn.close()
-
-
 
 def danger_demo() -> None:
     """危险演示：内存库，关掉就消失，绝不碰你的 cases.db"""
@@ -65,6 +71,6 @@ def danger_demo() -> None:
     print("回滚之后：", demo.execute("SELECT COUNT(*) FROM cases").fetchone()[0], "行")
     demo.close()
 
-if __name__ == ("__main__"):
+if __name__ == "__main__":
     main()
     danger_demo()
