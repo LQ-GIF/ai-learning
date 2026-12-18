@@ -1,4 +1,4 @@
-# W8 Day1 学习笔记：UPDATE 与 DELETE
+# W8 Day3 学习笔记：UPDATE 与 DELETE
 日期：2026/12/17
 
 ## 今日学习内容
