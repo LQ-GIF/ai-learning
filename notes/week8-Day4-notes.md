@@ -1,4 +1,4 @@
-# W8 Day4 学习计划：LIMIT、OFFSET 与 参数化防注入
+# W8 Day4 学习笔记：LIMIT、OFFSET 与 参数化防注入
 日期：2026/12/19
 
 ## 今日学习内容
@@ -30,12 +30,20 @@
 | 数据安全性 | 字符串拼接：用户输入容易被解析为 SQL 命令，安全性较低 | 参数化：用户输入会被当成一整个字符串，不会改变原本的 SQL 查询语句，安全性较高 |
 
 ## 今天写的代码
-- `projects/week8/filtered_query.py`：添加了 9 条案例数据，并用 LIMIT 和 OFFSET 进行限制返回查询结果数量和起始行的操作，最后用内存表格演示了 `SQL 注入` 这一网络攻击手段
+- `projects/week8/filtered_query.py`：铺 9 条案例数据，用 WHERE 多条件 + LIKE 模糊 + LIMIT/OFFSET 分页查询，并用内存库演示 SQL 注入
+
+关键几行：
+
+```python
+params.append(f"%{keyword}%")                     # 模糊查询：% 包住关键词，当成一个值传进去
+sql += " ORDER BY id LIMIT ? OFFSET ?"            # 分页三件套，缺 ORDER BY 会重复或漏条
+params += [per_page, (page_no - 1) * per_page]    # OFFSET 从 0 开始，页码从 1 开始
+```
 
 ## 遇到的问题
-- 详情：在第一次运行时，程序报错，告诉我语法错误
-- 原因：在写函数中进行拼接的查询语句时，左右两边没有加空格，导致最后读取出来的是一长串不间断的字符串
-- 解决方法：在拼接的查询语句左右两边加空格                                                                         
+- 详情：第一次运行时程序报错，报错原文类似 `sqlite3.OperationalError: near "casesWHERE": syntax error`
+- 原因：拼接查询语句时 `sql += " WHERE " + ...` 两边没留空格，拼出来变成 `FROM casesWHERE ...`，数据库认不出 `casesWHERE` 这个表名
+- 解决方法：在 `" WHERE "` 和 `" ORDER BY "` 前后都留空格                                                                         
 
 ## 没搞懂的地方
 LIMIT 和 OFFSET 这两个命令实现的分页只是在显示效果方面吗，还是他们真的能对 SQL 表格实现真正意义上的分页
