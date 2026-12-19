@@ -16,9 +16,8 @@ SEED = [
     ("杭州老厂房改造", "杭州", "商业", None),
 ]
 
-
-def query_cases(conn, city=None, case_type=None, keyword=None, page_no=1, per_page=5):
-    """按条件查案例，支持分页。所有值都走 ? 占位符。"""
+def build_where(city=None, case_type=None, keyword=None):
+    """把条件拼成 WHERE 片段，值全部放进 params"""
     where, params = [], []
     if city:
         where.append("location = ?")
@@ -29,30 +28,20 @@ def query_cases(conn, city=None, case_type=None, keyword=None, page_no=1, per_pa
     if keyword:
         where.append("name LIKE ?")
         params.append(f"%{keyword}%")
+    return (" WHERE " + " AND ".join(where)) if where else "", params
 
-    sql = "SELECT id, name, location, case_type, area FROM cases"
-    if where:
-        sql += " WHERE " + " AND ".join(where)
+def query_cases(conn, city=None, case_type=None, keyword=None, page_no=1, per_page=5):
+    """按条件查案例，支持分页。所有值都走 ? 占位符。"""
+    where, params = build_where(city, case_type, keyword)
+    sql = "SELECT id, name, location, case_type, area FROM cases" + where
     sql += " ORDER BY id LIMIT ? OFFSET ?"
     params += [per_page, (page_no - 1) * per_page]
     return conn.execute(sql, params).fetchall()
 
 def count_cases(conn, city=None, case_type=None, keyword=None):
     """同样的条件，只数总数 —— 用来算总页数"""
-    where, params = [], []
-    if city:
-        where.append("location = ?")
-        params.append(city)
-    if case_type:
-        where.append("case_type = ?")
-        params.append(case_type)
-    if keyword:
-        where.append("name LIKE ?")
-        params.append(f"%{keyword}%")
-
-    sql = "SELECT COUNT(*) FROM cases"
-    if where:
-        sql += " WHERE " + " AND ".join(where)
+    where, params = build_where(city, case_type, keyword)
+    sql = "SELECT COUNT(*) FROM cases" + where
     return conn.execute(sql, params).fetchone()[0]
 
 def main() -> None:
@@ -62,7 +51,10 @@ def main() -> None:
         conn.execute("DELETE FROM cases")
         conn.execute("DELETE FROM sqlite_sequence WHERE name = 'cases'")
         for row in SEED:
-            conn.execute("INSERT INTO cases (name, location, case_type, area) VALUES (?, ?, ?, ?)", row)
+            conn.execute(
+                "INSERT INTO cases (name, location, case_type, area) VALUES (?, ?, ?, ?)",
+                row,
+                )
         conn.commit()
 
         print("【1】杭州 + 文化")
@@ -74,7 +66,10 @@ def main() -> None:
             print(row)
 
         print("\n【3】杭州或上海, 且是文化")
-        rows =  conn.execute("SELECT name FROM cases WHERE (location = ? OR location = ?) AND case_type = ?", ("杭州", "上海", "文化"))
+        rows =  conn.execute(
+            "SELECT name FROM cases WHERE (location = ? OR location = ?) AND case_type = ?",
+            ("杭州", "上海", "文化"),
+            )
         for row in rows:
             print(row)
 
@@ -82,15 +77,22 @@ def main() -> None:
         total = count_cases(conn)
         pages = math.ceil(total/5)
         print(f"共 {total} 条, {pages} 页")
-        for p in range(1, pages + 2):
+        for p in range(1, pages + 1):
             rows = query_cases(conn, page_no=p)
             print(f"第 {p} 页 (offset={(p - 1) * 5}): {[r[1] for r in rows]}")
+        # 越界页：页码超出总页数，应返回空列表且不报错
+        print(f"第 {pages + 1} 页（越界）: {query_cases(conn, page_no=pages + 1)}")
 
         print("\n【5】分页 + 条件：只要杭州的")
         total_hz = count_cases(conn, city="杭州")
         print(f"杭州共 {total_hz} 条, {math.ceil(total_hz/5)} 页")
         for row in query_cases(conn, city="杭州", page_no=1):
             print(row[1])
+
+        print("\n【6】只看类型: 商业")
+        for row in query_cases(conn, case_type="商业"):
+            print(row)
+
     except Exception:
         conn.rollback()
         raise
@@ -114,7 +116,8 @@ def injection_demo() -> None:
         print(row)
 
     print("\n=== 写法 B: ? 占位符（安全）===")
-    print(f"查到的结果: {demo.execute("SELECT id, name FROM cases WHERE name = ?", (attack,)).fetchall()}")
+    sql_good = "SELECT id, name FROM cases WHERE name = ?"
+    print(f"查到的结果: {demo.execute(sql_good, (attack,)).fetchall()}")
     demo.close()
 
 
