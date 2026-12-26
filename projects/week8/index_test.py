@@ -8,7 +8,7 @@ def build_db(with_index=False):
     if os.path.exists(DB):
         os.remove(DB)
     conn = sqlite3.connect(DB)
-    conn.execute("""
+    conn.execute ("""
         CREATE TABLE cases(
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             name TEXT, location TEXT, case_type TEXT, area INTEGER
@@ -33,7 +33,7 @@ def bench(conn, sql, params=(), times=20):
     start = time.perf_counter()
     for _ in range(times):
         conn.execute(sql, params).fetchall()
-    return (time.perf_counter() - start) / times *1000
+    return (time.perf_counter() - start) / times * 1000
 
 SQL_NAME = "SELECT * FROM cases WHERE name = ?"
 SQL_CITY = "SELECT * FROM cases WHERE location = ?"
@@ -52,26 +52,29 @@ if __name__ == "__main__":
               "耗时: %.3f ms" % bench(conn, SQL_COUNT, ("杭州",)))
         conn.close()
 
-# ===== 数据迁移：加省份列，再把已有数据回填 =====
-print("=" * 46)
-conn = build_db(True)
+    # ===== 数据迁移：加省份列，再把已有数据回填 =====
+    print("=" * 46)
+    conn = build_db(True)
 
-conn.execute("ALTER TABLE cases ADD COLUMN province TEXT")
-print("加列后表结构:", [d[1] for d in conn.execute("PRAGMA table_info(cases)")])
+    conn.execute("ALTER TABLE cases ADD COLUMN province TEXT")
+    print("加列后表结构:", [d[1] for d in conn.execute("PRAGMA table_info(cases)")])
 
-conn.execute("UPDATE cases SET province = '浙江' WHERE location = '杭州'")
-print("回填后杭州前 3 条:",
+    conn.execute("UPDATE cases SET province = '浙江' WHERE location = '杭州'")
+    print("回填后杭州前 3 条:",
       conn.execute("SELECT id, location, province FROM cases WHERE location = '杭州' LIMIT 3").fetchall())
 
-print("索引清单:", [(r[1]) for r in conn.execute("PRAGMA index_list(cases)")])
-conn.close()
+    print("索引清单:", [(r[1]) for r in conn.execute("PRAGMA index_list(cases)")])
+    conn.close()
 
-# ② 真实库建索引：cases.db（放循环外面，只跑一次）
-print("=" * 46)
-CASES_PATH = Path(__file__).resolve().parent / "cases.db"
-conn = sqlite3.connect(CASES_PATH)
-conn.execute("CREATE INDEX IF NOT EXISTS idx_cases_name ON cases(name)")
-conn.execute("CREATE INDEX IF NOT EXISTS idx_cases_location ON cases(location)")
-conn.commit()
-print("cases.db 索引:", [r[1] for r in conn.execute("PRAGMA index_list(cases)")])
-conn.close()
+    # ② 真实库建索引：cases.db（放循环外面，只跑一次）
+    print("=" * 46)
+    CASES_PATH = Path(__file__).resolve().parent / "cases.db"
+    if not CASES_PATH.exists():
+        print(f"跳过：{CASES_PATH.name} 不存在，先运行 init_db.py 建库")
+    else:
+        conn = sqlite3.connect(CASES_PATH)
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_cases_name ON cases(name)")
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_cases_location ON cases(location)")
+        conn.commit()
+        print("cases.db 索引:", [r[1] for r in conn.execute("PRAGMA index_list(cases)")])
+        conn.close()

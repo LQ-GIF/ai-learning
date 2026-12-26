@@ -8,7 +8,7 @@
     | 语法 | 功能 | 示例 | 具体作用 |
     |---|---|---|---|
     | CREATE INDEX | 单列索引 | CREATE INDEX idx_name ON cases(name) | 是一个只基于表的一个列上创建的索引 |
-    |  | 组合索引 | CREATE INDEX idx_name ON cases(name, case_type) | 是基于一个表的两个或多个列上创建的索引 |
+    |  | 组合索引 | CREATE INDEX idx_name_type ON cases(name, case_type) | 是基于一个表的两个或多个列上创建的索引 |
     | CREATE UNIQUE INDEX | 唯一索引 | CREATE UNIQUE INDEX idx_name ON cases(name) | 使用唯一索引不仅是为了性能，同时也为了数据的完整性。唯一索引不允许任何重复的值插入到表中 |
 
 - 数据迁移
@@ -23,15 +23,15 @@
     - 第二范式（2NF）：别让某一列只依赖主键的 "一半"。
     - 第三范式（3NF）：别让一列依赖另一个非主键列。
 
-    三大范式详细内容 --> `https://www.cnblogs.com/yufeng0903/p/21962224`
+    三大范式详细内容 --> （https://www.cnblogs.com/yufeng0903/p/21962224）
 
 ## 知识点对比表：
 | 对比项 | 没有索引 | 有索引 | 我的理解 |
 |---|---|---|---|
 | 执行计划 | SCAN cases（从头翻到尾） | SEARCH ... USING INDEX（直接翻到那页） | 索引 = 书后面的关键词页码表 |
-| 精确找一条 name（2 万行） | 0.584 ms | 0.016 ms | 快约 33 倍，因为只要一行 |
+| 精确找一条 name（2 万行） | 0.584 ms | 0.016 ms | 快约 36 倍，因为只要一行 |
 | 按城市找「杭州」 | 4.281 ms | 3.852 ms | 几乎没变，因为命中 4000 行（五分之一） |
-| 按城市只数条数 | 0.702 ms | 0.123 ms | 快约 7 倍，COVERING INDEX 只翻目录不回原表 |
+| 按城市只数条数 | 0.702 ms | 0.123 ms | 快约 6 倍，COVERING INDEX 只翻目录不回原表 |
 
 | 对比项 | 做法 A | 做法 B | 结论 |
 |---|---|---|---|
@@ -68,6 +68,11 @@ conn.execute("CREATE INDEX IF NOT EXISTS idx_cases_name ON cases(name)")
     - 现象：`ALTER TABLE ... ADD COLUMN province` 成功，但查出来 `province` 全是 `None`。
     - 原因：加列只改表结构，不回头补历史行。
     - 解决：写一条 `UPDATE cases SET province = '浙江' WHERE location = '杭州'` 回填，再用 `SELECT ... LIMIT 3` 抽查。
+
+- 问题3：第二次运行报错
+    - 现象：`duplicate column name: province`（加列重复）；`index idx_name already exists`（索引导重复）
+    - 原因：脚本不幂等，每次运行都无条件执行 ALTER / CREATE INDEX
+    - 解决：索引用 `CREATE INDEX IF NOT EXISTS`；建索引前也可先 `PRAGMA index_list(cases)` 看有没有
 
 ## 没搞懂的地方
 - 既然索引能加速，为什么数据库不自动给每一列都建？
